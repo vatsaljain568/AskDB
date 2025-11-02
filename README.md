@@ -1,16 +1,43 @@
-# React + Vite
+# 🚀 AskDB.AI — Natural Language to SQL AI Assistant
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+AskDB.AI is an **AI-powered data assistant** that allows users to query their databases using **plain English**.  
+Built with **LangGraph**, **LangChain**, and **FastAPI**, it transforms natural language queries into **SQL**, executes them, summarizes insights, and even visualizes results — all in one workflow.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🧠 Features
 
-## React Compiler
+- 💬 Natural Language → SQL Query Generation  
+- 🧾 Automatic Query Execution & Summarization  
+- 📊 Visualization Planning (JSON or Graph)  
+- 💾 Session Persistence using SQLite Checkpointer  
+- 🧱 Modular Multi-node Graph (Intent Parser → SQL Generator → Executor → Summarizer → Visualizer)  
+- 🌙 Clean Dark UI built with **React + ShadCN/UI + TailwindCSS**  
+- 🔥 Full-Stack Deployment ready (FastAPI backend, React frontend)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🧩 Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Layer | Tools Used |
+|-------|-------------|
+| **AI Orchestration** | LangGraph, LangChain, OpenAI |
+| **Backend** | FastAPI, SQLiteSaver (LangGraph Checkpointer) |
+| **Database Engine** | DuckDB, Pandas |
+| **Frontend** | React (Vite), ShadCN/UI, TailwindCSS |
+| **Deployment** | Render (Backend), Vercel (Frontend) |
+
+---
+
+## 🧱 Architecture Overview
+
+```mermaid
+graph TD;
+  A[User Query] --> B[Intent Parser Node]
+  B --> C[SQL Generator Node]
+  C --> D[SQL Executor Node]
+  D --> E[Summarizer Node]
+  E --> F[Visualizer Node]
+  F --> G[Frontend Response]
+
+
